@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* W pliku index.css lub App.css */
+html, body {
+  background-color: #5846df !important; /* Twój fioletowy kolor */
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  font-display: swap;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.hero-left {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
+  min-height: 400px;
+}
+
+.hero-lcp-image {
+  width: 600px;
+  height: 600px;
+  max-width: 100%;
+  display: block;
+}
+
+
+/* Jeśli chcesz, aby główny kontener strony nadal był ciemny, 
+   ale pasek nad nim fioletowy: */
+#root {
+  background-color: #0a122b; /* Kolor Twojej strony */
+  min-height: 100vh;
+}
