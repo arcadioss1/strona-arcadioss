@@ -30,16 +30,13 @@ const CERT_IMAGES = [
 ];
 
 export default function Sales() {
-  // Stan dla formularza
   const { executeRecaptcha } = useGoogleReCaptcha();
   const [status, setStatus] = useState({ type: "", message: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
-
-  // Stan dla certyfikatów (Lightbox)
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [activeImage, setActiveImage] = useState(null);
+  const [openFaq, setOpenFaq] = useState(null); // Stan dla FAQ
 
-  // Zamknij lightbox przy naciśnięciu Escape
   useEffect(() => {
     function handleKey(e) {
       if (e.key === "Escape") setLightboxOpen(false);
@@ -48,20 +45,21 @@ export default function Sales() {
     return () => window.removeEventListener("keydown", handleKey);
   }, []);
 
+  const toggleFaq = (index) => {
+    setOpenFaq(openFaq === index ? null : index);
+  };
+
   const handleSubmit = useCallback(async (e) => {
     e.preventDefault();
-    
     if (!executeRecaptcha) {
-      setStatus({ type: "error", message: "ReCaptcha nie jest gotowa. Spróbuj za chwilę." });
+      setStatus({ type: "error", message: "ReCaptcha nie jest gotowa." });
       return;
     }
-
     setIsSubmitting(true);
     setStatus({ type: "", message: "" });
 
     try {
       const token = await executeRecaptcha("contact_form");
-
       const formData = {
         name: e.target.name.value,
         surname: e.target.surname.value,
@@ -77,7 +75,6 @@ export default function Sales() {
       });
 
       const result = await response.json();
-
       if (result.status === "success") {
         setStatus({ type: "success", message: "Wiadomość wysłana! Przekierowuję do kalendarza..." });
         e.target.reset();
@@ -86,7 +83,7 @@ export default function Sales() {
         setStatus({ type: "error", message: result.message || "Wystąpił błąd przy wysyłaniu." });
       }
     } catch (error) {
-      setStatus({ type: "error", message: "Błąd połączenia z serwerem. Spróbuj ponownie później." });
+      setStatus({ type: "error", message: "Błąd połączenia. Spróbuj ponownie później." });
     } finally {
       setIsSubmitting(false);
     }
@@ -95,54 +92,42 @@ export default function Sales() {
   return (
     <>
       <Helmet>
-        <title>Zdobądź nowych klientów z Google | Arcadioss</title>
-        <meta 
-          name="description" 
-          content="Zbuduję dla Twojej firmy kompletny system pozyskiwania klientów. Ultra-szybka strona w React, profesjonalne zdjęcia i skuteczne reklamy Google Ads." 
-        />
+        <title>Zdominuj Lokalny Rynek B2B | Arcadioss</title>
+        <meta name="description" content="Przestań tracić klientów na rzecz konkurencji. Wdrażam kompletne systemy sprzedaży dla firm z woj. Dolnośląskiego, Opolskiego i Śląskiego." />
         <link rel="canonical" href="https://www.arcadioss.pl/sales" />
         <link rel="preload" as="image" href={ja} />
       </Helmet>
 
       <div className="min-h-screen bg-[#0a122b] text-white selection:bg-[#5846df]/30 scroll-smooth">
         
-        {/* Background Decor */}
+        {/* Dekor tła */}
         <div className="fixed inset-0 overflow-hidden pointer-events-none z-0">
           <div className="absolute -top-[10%] -left-[10%] w-[40%] h-[40%] rounded-full bg-[#5846df]/10 blur-[120px]" />
           <div className="absolute top-[40%] -right-[10%] w-[30%] h-[30%] rounded-full bg-[#3b82f6]/10 blur-[100px]" />
         </div>
 
-        {/* Globalne style dla kropek Swipera i Lightboxa */}
         <style dangerouslySetInnerHTML={{ __html: `
-          .swiper-pagination-bullet {
-            background: rgba(255, 255, 255, 0.2) !important;
-            opacity: 1 !important;
-          }
-          .swiper-pagination-bullet-active {
-            background: #5846df !important;
-            width: 28px !important;
-            border-radius: 4px !important;
-            transition: all 0.3s ease !important;
-          }
+          .swiper-pagination-bullet { background: rgba(255, 255, 255, 0.2) !important; opacity: 1 !important; }
+          .swiper-pagination-bullet-active { background: #5846df !important; width: 28px !important; border-radius: 4px !important; transition: all 0.3s ease !important; }
           .cert-lightbox-backdrop { position: fixed; inset:0; background: rgba(10, 18, 43, 0.9); backdrop-filter: blur(8px); display:flex; align-items:center; justify-content:center; z-index:1000; }
           .cert-lightbox-img { max-width:90%; max-height:90vh; border-radius:16px; box-shadow:0 25px 50px -12px rgba(0,0,0,0.7); border: 1px solid rgba(255,255,255,0.1); }
         `}} />
 
-        {/* --- 1. HERO SECTION --- */}
+        {/* --- 1. S (SYTUACJA) - HERO SECTION --- */}
         <section className="relative z-10 flex flex-col-reverse lg:flex-row items-center max-w-7xl mx-auto px-6 py-24 lg:py-32 gap-12 min-h-[80vh] lg:min-h-[70vh]">
           <div className="lg:w-1/2 text-center lg:text-left min-h-[400px] flex flex-col justify-center">
             <span className="inline-block px-4 py-1.5 mb-6 text-sm font-medium tracking-wider uppercase bg-[#5846df]/20 text-[#8b7df0] rounded-full border border-[#5846df]/30 w-fit mx-auto lg:mx-0">
-              Dla lokalnych firm usługowych
+              Dolnośląskie • Opolskie • Śląskie
             </span>
             <h1 className="text-5xl lg:text-7xl font-extrabold mb-6 tracking-tight leading-[1.1]">
-              Zbuduję system, który wygryzie Twoją konkurencję z <span className="bg-clip-text text-transparent bg-gradient-to-r from-[#5846df] to-[#3b82f6]">Google</span>
+              Twój biznes stoi w miejscu, podczas gdy konkurencja <span className="bg-clip-text text-transparent bg-gradient-to-r from-[#5846df] to-[#3b82f6]">zgarnia Twoich klientów?</span>
             </h1>
             <p className="text-lg lg:text-xl mb-10 text-gray-400 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-              Nie potrzebujesz kolejnej "ładnej strony", która nie sprzedaje. Łączę <b>ultra-szybką technologię React</b>, profesjonalną sesję zdjęciową i precyzyjne kampanie Ads w jedną maszynę do pozyskiwania klientów.
+              Dla firm usługowych polecenia to za mało. Buduję kompletne systemy pozyskiwania klientów oparte na <b>technologii React (szybkość)</b> i <b>autentycznej fotografii (zaufanie)</b>. Odzyskaj spokój i zapewnij sobie stały dopływ zapytań.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
               <a href="#audyt" className="px-8 py-4 bg-[#5846df] hover:bg-[#452ecf] text-white font-bold rounded-xl transition-all shadow-lg shadow-[#5846df]/30 hover:-translate-y-1 text-center">
-                Sprawdź, ile klientów tracisz
+                Sprawdź plan dla Twojej firmy
               </a>
             </div>
           </div>
@@ -150,32 +135,60 @@ export default function Sales() {
           <div className="lg:w-1/2 relative group w-full max-w-md lg:max-w-none mx-auto">
             <div className="absolute -inset-1 bg-gradient-to-r from-[#5846df] to-[#3b82f6] rounded-2xl blur opacity-25"></div>
             <div className="relative aspect-square">
-              <img 
-                src={ja} 
-                alt="Ekspert ds. technologii webowych i reklam" 
-                className="rounded-2xl shadow-2xl w-full h-full mx-auto object-cover border border-white/10" 
-              />
+              <img src={ja} alt="Ekspert ds. technologii webowych i reklam" className="rounded-2xl shadow-2xl w-full h-full mx-auto object-cover border border-white/10" />
               <div className="absolute -bottom-6 -left-6 bg-[#121a44]/90 backdrop-blur-md p-6 rounded-2xl border border-white/10 shadow-xl hidden sm:block z-20">
-                <p className="text-3xl font-bold">Certyfikowany</p>
-                <p className="text-xs text-gray-400 uppercase tracking-widest mt-1">Ekspert Web & SEO</p>
+                <p className="text-2xl font-bold">Lokalny Ekspert</p>
+                <p className="text-xs text-gray-400 uppercase tracking-widest mt-1">Działam u Ciebie: Śląsk, Opole, Wrocław</p>
               </div>
             </div>
           </div>
         </section>
 
-        {/* --- 2. IDENTYFIKACJA BÓLU --- */}
+        {/* --- 2. P (PROBLEM) & I (IMPLIKACJE) --- */}
         <section className="relative z-10 py-24 bg-gradient-to-b from-transparent to-[#121a44]/20 border-y border-white/5">
-          <div className="max-w-4xl mx-auto px-6 text-center">
-            <h2 className="text-4xl lg:text-5xl font-bold mb-8 tracking-tight">Dlaczego przepalasz budżet na pusty ruch?</h2>
-            <p className="text-xl text-gray-400 leading-relaxed">
-              Prawdopodobnie wydałeś już setki lub tysiące złotych na reklamy, z których nie miałeś żadnego zlecenia. 
-              Wynik? Twój wymarzony klient klika, czeka 5 sekund aż załaduje się darmowy szablon z WordPressa, widzi sztuczne amerykańskie uśmiechy, frustruje się i... wychodzi do konkurencji. 
-              <strong className="text-white block mt-6 text-2xl font-medium">Twoja strona to Twój najlepszy handlowiec. Jeśli kuleje – tracisz pieniądze każdego dnia.</strong>
-            </p>
+          <div className="max-w-5xl mx-auto px-6">
+            <div className="text-center mb-16">
+              <h2 className="text-4xl lg:text-5xl font-bold mb-6 tracking-tight">Dlaczego tracisz klientów na rzecz gorszej konkurencji?</h2>
+              <p className="text-xl text-gray-400 max-w-3xl mx-auto leading-relaxed">
+                Prawdopodobnie masz świetną usługę, ale to nie wystarcza. Twój system pozyskiwania nowych zleceń przypomina dziurawe wiadro. Zobacz, co powstrzymuje Twój biznes:
+              </p>
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-6 mb-16">
+              <div className="bg-white/[0.02] border border-red-500/20 p-8 rounded-3xl relative overflow-hidden hover:bg-white/[0.04] transition-all">
+                <div className="absolute top-0 left-0 w-1 h-full bg-red-500/50" />
+                <h3 className="text-xl font-bold text-white mb-3 flex items-center gap-3"><span className="text-red-500 text-2xl">✖</span> Jesteś niewidoczny w Google</h3>
+                <p className="text-gray-400 leading-relaxed">Twój klient szuka usług w internecie. Kogo znajduje? Konkurencję. Często droższą i gorszą, ale zgarniają zlecenia, bo po prostu ich widać.</p>
+              </div>
+
+              <div className="bg-white/[0.02] border border-red-500/20 p-8 rounded-3xl relative overflow-hidden hover:bg-white/[0.04] transition-all">
+                <div className="absolute top-0 left-0 w-1 h-full bg-red-500/50" />
+                <h3 className="text-xl font-bold text-white mb-3 flex items-center gap-3"><span className="text-red-500 text-2xl">✖</span> Sprzedażowy chaos</h3>
+                <p className="text-gray-400 leading-relaxed">Opierasz się na poleceniach. To świetne, ale nie daje stabilności. Budzisz się w poniedziałek i nie wiesz, czy w tym miesiącu zamkniesz budżet.</p>
+              </div>
+
+              <div className="bg-white/[0.02] border border-red-500/20 p-8 rounded-3xl relative overflow-hidden hover:bg-white/[0.04] transition-all">
+                <div className="absolute top-0 left-0 w-1 h-full bg-red-500/50" />
+                <h3 className="text-xl font-bold text-white mb-3 flex items-center gap-3"><span className="text-red-500 text-2xl">✖</span> Przepalony budżet Ads</h3>
+                <p className="text-gray-400 leading-relaxed">Próbowałeś reklam. Klient kliknął, czekał 5 sekund na załadowanie powolnego WordPressa, zobaczył sztuczne zdjęcia i sfrustrowany natychmiast uciekł.</p>
+              </div>
+
+              <div className="bg-white/[0.02] border border-red-500/20 p-8 rounded-3xl relative overflow-hidden hover:bg-white/[0.04] transition-all">
+                <div className="absolute top-0 left-0 w-1 h-full bg-red-500/50" />
+                <h3 className="text-xl font-bold text-white mb-3 flex items-center gap-3"><span className="text-red-500 text-2xl">✖</span> Technologiczne użeranie się</h3>
+                <p className="text-gray-400 leading-relaxed">Jesteś zajęty ratowaniem biznesu. Nie masz czasu na wtyczki, szablony, wirusy czy naukę IT. Chcesz, żeby narzędzia po prostu generowały zysk.</p>
+              </div>
+            </div>
+
+            <div className="text-center">
+              <strong className="inline-block text-white text-xl md:text-2xl font-medium bg-[#5846df]/10 border border-[#5846df]/30 py-6 px-8 rounded-2xl shadow-[0_0_30px_rgba(88,70,223,0.15)]">
+                Twoja strona to Twój handlowiec. Jeśli jest powolna, chaotyczna i sztuczna – tracisz żywą gotówkę każdego dnia.
+              </strong>
+            </div>
           </div>
         </section>
 
-        {/* --- 3. PRZED I PO (Kluczowa sekcja transformacji) --- */}
+        {/* --- 3. N (NEED-PAYOFF) - PRZED I PO --- */}
         <section className="relative z-10 max-w-7xl mx-auto px-6 py-24">
           <div className="text-center mb-16">
             <h2 className="text-4xl lg:text-5xl font-bold mb-4 tracking-tight">Koniec z chaosem. Czas na stabilność.</h2>
@@ -183,7 +196,6 @@ export default function Sales() {
           </div>
 
           <div className="grid md:grid-cols-2 gap-8 lg:gap-12">
-            {/* Karta: PRZED (Ból) */}
             <div className="bg-red-500/5 border border-red-500/20 rounded-[2.5rem] p-8 lg:p-12 relative overflow-hidden">
               <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-red-500 to-red-800" />
               <h3 className="text-3xl font-bold mb-8 text-white flex items-center gap-4">
@@ -191,26 +203,13 @@ export default function Sales() {
                 Twoja obecna sytuacja
               </h3>
               <ul className="space-y-6">
-                <li className="flex items-start gap-4">
-                  <span className="text-red-500 text-xl mt-1">✕</span>
-                  <p className="text-gray-300 leading-relaxed"><b>Przepalony budżet Ads:</b> Wydajesz pieniądze na reklamy, ludzie klikają, ale znikają z powolnej i zacinającej się strony na WordPressie.</p>
-                </li>
-                <li className="flex items-start gap-4">
-                  <span className="text-red-500 text-xl mt-1">✕</span>
-                  <p className="text-gray-300 leading-relaxed"><b>Brak zaufania (Stock):</b> Twoi klienci widzą sztuczne zdjęcia uśmiechniętych modeli. Nie czują, że po drugiej stronie jest prawdziwa, rzetelna firma.</p>
-                </li>
-                <li className="flex items-start gap-4">
-                  <span className="text-red-500 text-xl mt-1">✕</span>
-                  <p className="text-gray-300 leading-relaxed"><b>Jesteś z tym sam:</b> Poprzedni "twórca" zrobił stronę i zniknął. Boisz się cokolwiek zaktualizować, żeby wirus nie zniszczył witryny.</p>
-                </li>
-                <li className="flex items-start gap-4">
-                  <span className="text-red-500 text-xl mt-1">✕</span>
-                  <p className="text-gray-300 leading-relaxed"><b>Chaos z zapytaniami:</b> Liczysz tylko na polecenia. Jeśli telefon nie dzwoni, nie masz pojęcia, skąd wziąć zlecenia na następny miesiąc.</p>
-                </li>
+                <li className="flex items-start gap-4"><span className="text-red-500 text-xl mt-1">✕</span><p className="text-gray-300">Wydajesz pieniądze na reklamy, ludzie klikają, ale znikają z powolnej i awaryjnej strony.</p></li>
+                <li className="flex items-start gap-4"><span className="text-red-500 text-xl mt-1">✕</span><p className="text-gray-300">Sztuczne zdjęcia ze stocka sprawiają, że klienci Ci nie ufają. Nie czują, że jesteś ekspertem.</p></li>
+                <li className="flex items-start gap-4"><span className="text-red-500 text-xl mt-1">✕</span><p className="text-gray-300">Poprzedni "twórca" zrobił stronę i zniknął. Zostałeś sam z systemem, którego nie rozumiesz.</p></li>
+                <li className="flex items-start gap-4"><span className="text-red-500 text-xl mt-1">✕</span><p className="text-gray-300">Liczysz na polecenia. Jeśli telefon nie dzwoni, nie masz pojęcia, skąd wziąć zlecenia na kolejny miesiąc.</p></li>
               </ul>
             </div>
 
-            {/* Karta: PO (Rozwiązanie / Arcadioss) */}
             <div className="bg-gradient-to-b from-[#5846df]/10 to-[#3b82f6]/5 border border-[#5846df]/30 rounded-[2.5rem] p-8 lg:p-12 relative overflow-hidden shadow-[0_0_40px_rgba(88,70,223,0.15)] transform md:-translate-y-4">
               <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#5846df] to-[#3b82f6]" />
               <h3 className="text-3xl font-bold mb-8 text-white flex items-center gap-4">
@@ -218,159 +217,97 @@ export default function Sales() {
                 Z Systemem Arcadioss
               </h3>
               <ul className="space-y-6">
-                <li className="flex items-start gap-4">
-                  <span className="text-[#3b82f6] text-xl mt-1">✓</span>
-                  <p className="text-gray-300 leading-relaxed"><b>Szybkość React i tańsze reklamy:</b> Otrzymujesz stronę w technologii React (jak Netflix). Ładuje się natychmiast, co drastycznie obniża koszty w Google Ads.</p>
-                </li>
-                <li className="flex items-start gap-4">
-                  <span className="text-[#3b82f6] text-xl mt-1">✓</span>
-                  <p className="text-gray-300 leading-relaxed"><b>Pełna autentyczność:</b> Jako fotograf przyjeżdżam do Twojej firmy na sesję. Pokazujemy Ciebie i Twój zespół. Budujemy zaufanie na pierwszym wrażeniu.</p>
-                </li>
-                <li className="flex items-start gap-4">
-                  <span className="text-[#3b82f6] text-xl mt-1">✓</span>
-                  <p className="text-gray-300 leading-relaxed"><b>Wsparcie i Bezpieczeństwo:</b> Nie zostawiam Cię. Konfiguruję wizytówkę Google, ustawiam kampanie Ads, a potem dbam o bezpieczeństwo strony. Masz stałego partnera IT.</p>
-                </li>
-                <li className="flex items-start gap-4">
-                  <span className="text-[#3b82f6] text-xl mt-1">✓</span>
-                  <p className="text-gray-300 leading-relaxed"><b>Stabilny strumień klientów:</b> Odzyskujesz kontrolę. Masz maszynkę, która dzień i noc zbiera dla Ciebie lokalne zapytania od zdecydowanych klientów.</p>
-                </li>
+                <li className="flex items-start gap-4"><span className="text-[#3b82f6] text-xl mt-1">✓</span><p className="text-gray-300">Otrzymujesz stronę w technologii <b>React</b>. Błyskawiczne ładowanie drastycznie obniża koszty w Google Ads.</p></li>
+                <li className="flex items-start gap-4"><span className="text-[#3b82f6] text-xl mt-1">✓</span><p className="text-gray-300">Przyjeżdżam do Ciebie i robię <b>autentyczną sesję foto</b>. Klient od razu wie, że ma do czynienia z żywym fachowcem.</p></li>
+                <li className="flex items-start gap-4"><span className="text-[#3b82f6] text-xl mt-1">✓</span><p className="text-gray-300">Konfiguruję reklamy i optymalizuję Mapy Google. Mam nad wszystkim pieczę, <b>masz stałego partnera IT</b>.</p></li>
+                <li className="flex items-start gap-4"><span className="text-[#3b82f6] text-xl mt-1">✓</span><p className="text-gray-300">Odzyskujesz kontrolę. Masz maszynkę, która dzień i noc zbiera dla Ciebie lokalne zapytania B2B.</p></li>
               </ul>
             </div>
           </div>
         </section>
 
-        {/* --- 4. PAKIET ALL-IN-ONE (Usługi szczegółowo) --- */}
+        {/* --- 4. SZCZEGÓŁY ROZWIĄZANIA (PRZEWAGA REACTA) --- */}
         <section className="relative z-10 max-w-7xl mx-auto px-6 py-24 pt-0">
           <div className="text-center mb-16">
-            <h2 className="text-4xl lg:text-5xl font-bold mb-4 tracking-tight">Jeden ekspert. Kompletny system.</h2>
-            <p className="text-gray-400 max-w-2xl mx-auto text-lg">Wszystko, czego potrzebujesz do wzrostu, załatwiasz z jedną osobą.</p>
+            <span className="text-[#3b82f6] font-bold tracking-[0.2em] uppercase text-xs mb-4 block">Zdejmuję problem z Twoich barków</span>
+            <h2 className="text-4xl lg:text-5xl font-bold mb-4 tracking-tight">Jeden ekspert. Kompletny mechanizm.</h2>
           </div>
 
           <div className="grid md:grid-cols-2 gap-8">
-            {[
-              {
-                title: "Bolid Formuły 1: React",
-                desc: "Koniec z dziurawym WordPressem. Ja koduję Twój system w React. Szybsza strona to wyższy współczynnik konwersji i niższe stawki za kliknięcie w reklamach.",
-                icon: "⚡"
-              },
-              {
-                title: "Autentyczność: Sesja Foto",
-                desc: "Ludzie kupują od ludzi. Przyjeżdżam z profesjonalnym sprzętem. Pokażemy, że jesteś ekspertem w swojej dziedzinie, ucinając dystans na linii firma-klient.",
-                icon: "📸"
-              },
-              {
-                title: "Dominacja: Wizytówka Google",
-                desc: "Optymalizuję Twoją wizytówkę Google Maps i układam fundamenty SEO, abyś przechwytywał klientów szukających usług dokładnie w Twojej okolicy.",
-                icon: "📍"
-              },
-              {
-                title: "Paliwo: Google Ads",
-                desc: "Zdejmuję Ci z głowy temat marketingu. Uruchamiam i na bieżąco optymalizuję kampanie reklamowe, zapewniając stały dopływ zapytań telefonicznych i mailowych.",
-                icon: "🎯"
-              }
-            ].map((service, index) => (
-              <div key={index} className="relative overflow-hidden bg-white/[0.03] border border-white/10 p-10 rounded-[2rem] transition-all duration-500 group hover:-translate-y-2 min-h-[280px] flex flex-col items-center text-center">
-                <div className="absolute inset-0 bg-gradient-to-br from-[#5846df]/20 to-[#3b82f6]/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                <div className="relative z-10 flex flex-col items-center text-center">
-                  <div className="text-5xl mb-6 w-20 h-20 flex items-center justify-center rounded-2xl bg-[#5846df]/10 border border-[#5846df]/20 group-hover:bg-[#5846df]/30 transition-colors">
-                    {service.icon}
-                  </div>
-                  <h3 className="text-2xl font-bold mb-4 group-hover:text-white transition-colors">
-                    {service.title}
-                  </h3>
-                  <p className="text-gray-400 leading-relaxed group-hover:text-gray-200 transition-colors">
-                    {service.desc}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* --- 5. EXPERTISE & CERTIFICATES --- */}
-        <section className="relative z-10 py-24 bg-[#0a122b] overflow-hidden border-t border-white/5">
-          <div className="max-w-7xl mx-auto px-6 relative z-10">
-            <div className="text-center mb-16">
-              <span className="text-[#5846df] font-bold tracking-[0.3em] uppercase text-xs mb-4 block">
-                Zabezpiecz swoją inwestycję
-              </span>
-              <h2 className="text-4xl lg:text-5xl font-black tracking-tighter mb-6">
-                Wiedza poparta <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#5846df] to-[#3b82f6]">certyfikatami</span>
-              </h2>
-              <p className="text-xl text-gray-400 max-w-3xl mx-auto leading-relaxed">
-                W marketingu i kodowaniu nie ma miejsca na zgadywanie. Moje metody opierają się na twardych danych i udokumentowanej wiedzy z zakresu programowania, SEO oraz ekosystemu Google.
+            <div className="relative overflow-hidden bg-white/[0.03] border border-white/10 p-10 rounded-[2.5rem] hover:-translate-y-2 transition-all">
+              <div className="text-4xl mb-6 w-16 h-16 flex items-center justify-center rounded-2xl bg-[#5846df]/20 text-white">⚡</div>
+              <h3 className="text-2xl font-bold mb-4 text-white">Przewaga Technologii React</h3>
+              <p className="text-gray-400 leading-relaxed">
+                95% Twojej konkurencji męczy się z wolnym, podatnym na ataki hakerskie WordPressem, pełnym niepotrzebnych wtyczek. Ja koduję od zera w <b>React</b> (technologii Facebooka i Netflixa). Co to oznacza dla Ciebie? Strona ładuje się w ułamku sekundy, jest pancernie bezpieczna, a algorytmy Google premiują ją wyższymi pozycjami i tańszymi kliknięciami.
               </p>
             </div>
 
-            <Swiper
-              modules={[Autoplay, Pagination]}
-              spaceBetween={30}
-              slidesPerView={1}
-              loop={true}
-              autoplay={{
-                delay: 3500,
-                disableOnInteraction: false,
-              }}
-              pagination={{
-                clickable: true,
-                dynamicBullets: true,
-              }}
-              breakpoints={{
-                640: { slidesPerView: 2 },
-                1024: { slidesPerView: 3 },
-              }}
-              className="pb-16"
-            >
+            <div className="relative overflow-hidden bg-white/[0.03] border border-white/10 p-10 rounded-[2.5rem] hover:-translate-y-2 transition-all">
+              <div className="text-4xl mb-6 w-16 h-16 flex items-center justify-center rounded-2xl bg-[#3b82f6]/20 text-white">📸</div>
+              <h3 className="text-2xl font-bold mb-4 text-white">Autentyczność (Sesja Foto u Ciebie)</h3>
+              <p className="text-gray-400 leading-relaxed">
+                Zaufania nie kupisz na stocku. Przyjeżdżam z profesjonalnym sprzętem do Twojej firmy. Pokazujemy Ciebie, Twoich ludzi i procesy. W branży B2B klient ufa specjaliście, którego może zobaczyć. Od razu stawiasz mur zaufania, przez który konkurencja nie przejdzie.
+              </p>
+            </div>
+
+            <div className="relative overflow-hidden bg-white/[0.03] border border-white/10 p-10 rounded-[2.5rem] hover:-translate-y-2 transition-all">
+              <div className="text-4xl mb-6 w-16 h-16 flex items-center justify-center rounded-2xl bg-white/5 border border-white/10 text-white">📍</div>
+              <h3 className="text-2xl font-bold mb-4 text-white">Dominacja Lokalna w Google</h3>
+              <p className="text-gray-400 leading-relaxed">
+                Sama strona to wyspa. Optymalizuję Twoją wizytówkę Google Moja Firma i fundamenty SEO. Kiedy klient w Twoim mieście (Dolnośląskie, Opolskie, Śląskie) szuka Twoich usług, to Ty wyświetlasz się jako lokalny ekspert nr 1 na mapach.
+              </p>
+            </div>
+
+            <div className="relative overflow-hidden bg-white/[0.03] border border-white/10 p-10 rounded-[2.5rem] hover:-translate-y-2 transition-all">
+              <div className="text-4xl mb-6 w-16 h-16 flex items-center justify-center rounded-2xl bg-white/5 border border-white/10 text-white">🎯</div>
+              <h3 className="text-2xl font-bold mb-4 text-white">Przewidywalne Leady z Ads</h3>
+              <p className="text-gray-400 leading-relaxed">
+                Kiedy mechanizm jest gotowy i szybki, uruchamiam chirurgicznie precyzyjne kampanie Google Ads. Celujemy tylko w ludzi o twardych intencjach zakupowych. Ty zajmujesz się wycenami, a ja pilnuję, żeby telefon nie przestał dzwonić.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* --- 5. CERTYFIKATY --- */}
+        <section className="relative z-10 py-24 bg-[#0a122b] overflow-hidden border-t border-white/5">
+          <div className="max-w-7xl mx-auto px-6 relative z-10">
+            <div className="text-center mb-16">
+              <h2 className="text-4xl lg:text-5xl font-black tracking-tighter mb-6">Wiedza poparta <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#5846df] to-[#3b82f6]">certyfikatami</span></h2>
+              <p className="text-xl text-gray-400 max-w-3xl mx-auto">Zero zgadywania. Strategia oparta na twardej, potwierdzonej wiedzy.</p>
+            </div>
+            <Swiper modules={[Autoplay, Pagination]} spaceBetween={30} slidesPerView={1} loop={true} autoplay={{ delay: 3500 }} pagination={{ clickable: true, dynamicBullets: true }} breakpoints={{ 640: { slidesPerView: 2 }, 1024: { slidesPerView: 3 } }} className="pb-16">
               {CERT_IMAGES.map((img) => (
                 <SwiperSlide key={img.id}>
-                  <div
-                    onClick={() => { setActiveImage(img); setLightboxOpen(true); }}
-                    className="h-full bg-white/[0.02] border border-white/10 rounded-[2.5rem] overflow-hidden flex items-center justify-center group hover:border-[#5846df]/50 transition-all duration-500 cursor-pointer shadow-lg"
-                  >
+                  <div onClick={() => { setActiveImage(img); setLightboxOpen(true); }} className="h-full bg-white/[0.02] border border-white/10 rounded-[2.5rem] overflow-hidden flex items-center justify-center group cursor-pointer shadow-lg hover:border-[#5846df]/50 transition-colors">
                     <img src={img.src} alt={img.alt} className="w-full h-64 lg:h-80 object-contain p-6 bg-[#0a122b]" />
                   </div>
                 </SwiperSlide>
               ))}
             </Swiper>
           </div>
-
-          {/* Lightbox do certyfikatów */}
           {lightboxOpen && activeImage && (
             <div className="cert-lightbox-backdrop" onClick={() => setLightboxOpen(false)}>
-              <button
-                onClick={(e) => { e.stopPropagation(); setLightboxOpen(false); }}
-                aria-label="Zamknij"
-                className="absolute top-6 right-6 z-[1010] bg-white/10 hover:bg-white/20 text-white p-3 rounded-full transition"
-              >
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              </button>
+              <button className="absolute top-6 right-6 z-[1010] bg-white/10 p-3 rounded-full text-white hover:bg-white/30 transition-colors">✖</button>
               <img src={activeImage.src} alt={activeImage.alt} className="cert-lightbox-img" onClick={(e) => e.stopPropagation()} />
             </div>
           )}
         </section>
 
-        {/* --- 6. TESTIMONIALS --- */}
+        {/* --- 6. OPINIE --- */}
         <section className="relative z-10 py-24 bg-gradient-to-b from-[#121a44]/20 to-[#121a44]/50 border-y border-white/5">
-          <div className="max-w-7xl mx-auto px-6">
-            <div className="text-center mb-16">
-              <h2 className="text-4xl lg:text-5xl font-bold mb-4 tracking-tight">Wyniki, nie puste obietnice</h2>
-              <p className="text-gray-400 max-w-2xl mx-auto text-lg">Zobacz, co mówią przedsiębiorcy, którzy zaufali temu systemowi.</p>
-            </div>
+          <div className="max-w-7xl mx-auto px-6 text-center">
+            <h2 className="text-4xl lg:text-5xl font-bold mb-16">Twarde wyniki klientów</h2>
             <div className="grid md:grid-cols-3 gap-8">
               {REVIEWS.slice(0, 3).map((opinia) => (
-                <div key={opinia.id} className="bg-[#121a44]/50 p-8 rounded-[2rem] border border-white/10 backdrop-blur-sm relative transition-all hover:border-[#5846df]/50 group min-h-[280px] flex flex-col justify-between">
+                <div key={opinia.id} className="bg-[#121a44]/50 p-8 rounded-[2rem] border border-white/10 backdrop-blur-sm relative text-left flex flex-col justify-between hover:border-[#5846df]/50 transition-colors">
                   <div>
-                    <span className="text-5xl text-[#5846df] absolute top-6 right-8 opacity-20 group-hover:opacity-40 transition-opacity">"</span>
+                    <span className="text-5xl text-[#5846df] absolute top-6 right-8 opacity-20">"</span>
                     <div className="text-yellow-400 mb-4 flex gap-1 text-lg">{'★'.repeat(opinia.rating)}</div>
-                    <p className="text-gray-300 italic mb-8 relative z-10 leading-relaxed">
-                      {opinia.text}
-                    </p>
+                    <p className="text-gray-300 italic mb-8">"{opinia.text}"</p>
                   </div>
                   <div>
                     <p className="font-bold text-white text-lg">{opinia.name}</p>
-                    <p className="text-sm text-[#8b7df0]">Zadowolony klient</p>
+                    <p className="text-sm text-[#8b7df0]">Lokalny Przedsiębiorca</p>
                   </div>
                 </div>
               ))}
@@ -383,16 +320,16 @@ export default function Sales() {
           <div className="text-center mb-16">
             <h2 className="text-4xl lg:text-5xl font-bold mb-4 tracking-tight">Twój biznes, moja odpowiedzialność</h2>
             <p className="text-gray-400 max-w-2xl mx-auto text-lg mb-8">
-              Cały proces bierzemy na siebie. Nie musisz być informatykiem ani pisać tekstów. Wystarczą 3 proste kroki.
+              Cały proces bierzemy na siebie. Wystarczą 3 proste kroki do uwolnienia się od chaosu.
             </p>
             <div className="h-1 w-24 bg-gradient-to-r from-[#5846df] to-[#3b82f6] mx-auto rounded-full" />
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
             {[
-              { step: "01", title: "Niezobowiązująca rozmowa", desc: "Zostawiasz kontakt. Analizujemy Twój rynek lokalny i sprawdzamy, gdzie konkurencja zgarnia Twoje pieniądze." },
-              { step: "02", title: "Fotografia i Kodowanie", desc: "Robimy zdjęcia w Twojej firmie. Następnie koduję Twoją nową, ultra-szybką platformę w technologii React." },
-              { step: "03", title: "Start i przypływ zapytań", desc: "Uruchamiamy stronę, wizytówkę i reklamy Google Ads. Otrzymujesz gotowy system, szkolenie i moje stałe wsparcie." }
+              { step: "01", title: "Niezobowiązująca rozmowa", desc: "Zostawiasz kontakt. Analizujemy Twój rynek lokalny i sprawdzamy, gdzie uciekają Twoje pieniądze." },
+              { step: "02", title: "Fotografia i Kodowanie", desc: "Robimy zdjęcia w Twojej firmie. Koduję Twoją nową, błyskawiczną platformę w technologii React." },
+              { step: "03", title: "Start i zapytania", desc: "Uruchamiamy system i reklamy. Otrzymujesz stabilne źródło klientów i moje stałe wsparcie." }
             ].map((item, idx) => (
               <div key={idx} className="bg-white/[0.02] p-8 rounded-[2rem] border border-white/10 relative group hover:-translate-y-2 transition-transform shadow-xl">
                 <div className="w-14 h-14 bg-gradient-to-br from-[#5846df] to-[#3b82f6] rounded-2xl flex items-center justify-center font-bold text-xl mb-6 shadow-lg shadow-[#5846df]/30 text-white">
@@ -405,7 +342,33 @@ export default function Sales() {
           </div>
         </section>
 
-        {/* --- 8. FORMULARZ CTA --- */}
+        {/* --- 8. FAQ - ZBIJANIE OBIEKCJI (NOWOŚĆ) --- */}
+        <section className="relative z-10 max-w-4xl mx-auto px-6 py-24 border-t border-white/5">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold mb-4">Masz obawy? Rozumiem to.</h2>
+            <p className="text-gray-400">Oto odpowiedzi na najczęstsze pytania przedsiębiorców przed rozpoczęciem współpracy.</p>
+          </div>
+          <div className="space-y-4">
+            {[
+              { q: "Czy będę musiał sam pisać teksty na stronę?", a: "Absolutnie nie. Ty jesteś ekspertem w swoim fachu, a ja w sprzedaży w internecie. Podczas krótkiej rozmowy zadam Ci kilka pytań, a resztę (tzw. copywriting sprzedażowy) biorę na siebie." },
+              { q: "Dlaczego React, a nie tańszy WordPress?", a: "Ponieważ 'tanio' na początku, oznacza drogo w eksploatacji. Strony na WordPressie ładują się powoli, co sprawia, że klienci uciekają, a Ty płacisz Google Ads za puste kliknięcia. React to technologia, w której powstał m.in. Netflix – zapewnia błyskawiczne działanie i odporność na ataki wirusów." },
+              { q: "Nie mam czasu na sesję zdjęciową...", a: "Szanuję Twój czas. Sesja zajmuje zazwyczaj około 1-2 godzin. Przyjeżdżam do Ciebie, robimy konkretne ujęcia Twojej pracy, sprzętu i Ciebie. Ten jeden wysiłek będzie procentował przez lata, budując gigantyczne zaufanie u Twoich przyszłych klientów." },
+              { q: "Co się stanie po wdrożeniu strony?", a: "Nie zostawiam Cię samego z technologią. Zapewniam szkolenie, pełną obsługę Twoich kampanii reklamowych i wsparcie techniczne. Masz zewnętrzny 'dział marketingu' w jednej osobie." }
+            ].map((faq, i) => (
+              <div key={i} className="group border border-white/10 rounded-2xl overflow-hidden bg-white/[0.02] hover:bg-white/[0.04] transition-all">
+                <button onClick={() => toggleFaq(i)} className="w-full flex items-center justify-between p-6 text-left focus:outline-none">
+                  <span className="text-lg font-bold group-hover:text-[#8b7df0] transition-colors">{faq.q}</span>
+                  <span className={`text-2xl transition-transform duration-300 ${openFaq === i ? 'rotate-45 text-[#5846df]' : 'text-gray-600'}`}>+</span>
+                </button>
+                <div className={`overflow-hidden transition-all duration-300 ease-in-out ${openFaq === i ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'}`}>
+                  <div className="p-6 pt-0 text-gray-400 leading-relaxed border-t border-white/5">{faq.a}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* --- 9. FORMULARZ CTA --- */}
         <section id="audyt" className="relative z-10 py-24 bg-[#0a122b] border-t border-white/5">
           <div className="max-w-4xl mx-auto px-6">
             <div className="text-center mb-12">
