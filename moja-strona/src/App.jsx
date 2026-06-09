@@ -23,6 +23,7 @@ import Strony from "./pages/Strony"
 import Sklepy from "./pages/Sklepy"
 import Lokal from "./pages/Lokal"
 import Administracja from "./pages/Administracja";
+import Ebook from "./pages/Ebook";
 import { Helmet, HelmetProvider } from 'react-helmet-async';
 import { GoogleReCaptchaProvider } from 'react-google-recaptcha-v3';
 // Komponent do resetowania scrolla
@@ -38,8 +39,8 @@ function ScrollToTop() {
 function LayoutManager({ children }) {
   const location = useLocation();
   
-  // Definiujemy ścieżkę, na której ma NIE BYĆ Navbaru i Footeru
-  const isSalesPage = location.pathname === "/sales";
+  // Definiujemy ścieżki, na których ma NIE BYĆ Navbaru i Footeru
+  const isSalesPage = location.pathname === "/sales" || location.pathname === "/ebook";
 
 
   
@@ -48,14 +49,14 @@ function LayoutManager({ children }) {
     <>
     <GoogleReCaptchaProvider reCaptchaKey="6LepiZksAAAAAHWNqJJDaY49MMaEAfSaJaMnBX-g">
       <ScrollToTop />
-      {/* Pokazuj Navbar tylko jeśli NIE JESTEŚMY na /sales */}
+      {/* Pokazuj Navbar tylko jeśli NIE JESTEŚMY na /sales lub /ebook */}
       {!isSalesPage && <Navbar className="w-full" />}
       
       <main>
         {children}
       </main>
       
-      {/* Pokazuj Footer tylko jeśli NIE JESTEŚMY na /sales */}
+      {/* Pokazuj Footer tylko jeśli NIE JESTEŚMY na /sales lub /ebook */}
       {!isSalesPage && <Footer />}
 
       {/* Komponent z ciasteczkami - renderuje się globalnie */}
@@ -80,6 +81,7 @@ export default function App() {
           <Route path="/blog/:slug" element={<BlogPost />} />
           <Route path="/portfolio" element={<Portfolio />} />
           <Route path="/certyfikaty" element={<Certyfikaty />} />
+          <Route path="/ebook" element={<Ebook />} />
           <Route path="/sales" element={<Sales />} />
           <Route path="/bezplatne-narzedzie-do-generowania-kodow-qr" element={<Qr/>}></Route>
           <Route path="/bezplatny-kalkukator-walut" element={<Waluty/>}></Route>
