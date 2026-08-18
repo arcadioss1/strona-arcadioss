@@ -94,7 +94,7 @@ export default function Ebook() {
           <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr] items-start">
             
             {/* LEWA KOLUMNA: BULLET POINTY + FORMULARZ */}
-            <div className="space-y-10 bg-white/5 p-8 md:p-10 rounded-3xl border border-white/10 shadow-2xl shadow-black/20">
+            <div className="order-2 lg:order-1 space-y-10 bg-white/5 p-8 md:p-10 rounded-3xl border border-white/10 shadow-2xl shadow-black/20">
               
               <div className="space-y-6">
                 <p className="text-xl text-gray-300 leading-relaxed font-medium">
@@ -160,7 +160,7 @@ export default function Ebook() {
             </div>
 
             {/* PRAWA KOLUMNA: MONUMENTALNY MOCKUP */}
-            <div className="lg:sticky lg:top-12 self-start transform transition-all duration-700 hover:scale-[1.03]">
+            <div className="order-1 lg:order-2 lg:sticky lg:top-12 self-start transform transition-all duration-700 hover:scale-[1.03]">
               <div className="absolute inset-0 bg-gradient-to-br from-[#5846df]/40 to-[#3b82f6]/40 blur-[100px] opacity-40 animate-pulse-slow" />
               <img
                 src={mockupImage}
