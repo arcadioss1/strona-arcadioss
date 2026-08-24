@@ -125,8 +125,8 @@ export default function Home() {
     
                     <span>Zadzwoń: 603 959 280</span>
   </a>
-            <Link to="/portfolio" className="px-8 py-4 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl transition-all backdrop-blur-sm text-center">
-              Zobacz Portfolio
+            <Link to="/ebook" className="px-8 py-4 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl transition-all backdrop-blur-sm text-center">
+              Darmowy ebook
             </Link>
           </div>
         </div>

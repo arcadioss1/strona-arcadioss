@@ -24,6 +24,8 @@ import Sklepy from "./pages/Sklepy"
 import Lokal from "./pages/Lokal"
 import Administracja from "./pages/Administracja";
 import Ebook from "./pages/Ebook";
+import Elektryk from "./pages/Elektryk";
+import Fotograf from "./pages/Fotograf";
 import { Helmet, HelmetProvider } from 'react-helmet-async';
 import { GoogleReCaptchaProvider } from 'react-google-recaptcha-v3';
 // Komponent do resetowania scrolla
@@ -40,8 +42,7 @@ function LayoutManager({ children }) {
   const location = useLocation();
   
   // Definiujemy ścieżki, na których ma NIE BYĆ Navbaru i Footeru
-  const isSalesPage = location.pathname === "/sales" || location.pathname === "/ebook";
-
+const isSalesPage = location.pathname === "/sales" || location.pathname === "/ebook" || location.pathname === "/elektryk-opole" || location.pathname === "/fotograf-opole";
 
   
 
@@ -93,6 +94,9 @@ export default function App() {
               <Route path="/administracja-stron-internetowych" element={<Administracja/>}></Route>
               <Route path="/sklepy-internetowe" element={<Sklepy/>}></Route>
               <Route path="/tworzenie-stron-internetowych-opole" element={<Lokal/>}></Route>
+              <Route path="/elektryk-opole" element={<Elektryk/>}></Route>
+              <Route path="/fotograf-opole" element={<Fotograf/>}></Route>
+
         </Routes>
       </LayoutManager>
     </BrowserRouter>

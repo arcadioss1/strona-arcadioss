@@ -112,6 +112,7 @@ export default function Navbar() {
             <NavLink to="/blog" className={navLinkStyles}>Blog</NavLink>
             <NavLink to="/certyfikaty" className={navLinkStyles}>Certyfikaty</NavLink>
             <NavLink to="/kontakt" className={navLinkStyles}>Kontakt</NavLink>
+            <NavLink to="/ebook" className={navLinkStyles}>Darmowy ebook</NavLink>
             <NavLink to="/kontakt" className="bg-[#5846df] text-white text-xs font-bold py-3.5 px-7 rounded-full hover:scale-105 transition-all shadow-lg shadow-[#5846df]/20">
               DARMOWA WYCENA
             </NavLink>
@@ -192,7 +193,8 @@ export default function Navbar() {
           <NavLink to="/blog" onClick={() => setIsOpen(false)} className={mobileLinkStyles}>Blog</NavLink>
           <NavLink to="/certyfikaty" onClick={() => setIsOpen(false)} className={mobileLinkStyles}>Certyfikaty</NavLink>
           <NavLink to="/kontakt" onClick={() => setIsOpen(false)} className={mobileLinkStyles}>Kontakt</NavLink>
-          
+          <NavLink to="/ebook" onClick={() => setIsOpen(false)} className={mobileLinkStyles}>Darmowy ebook</NavLink>
+
           <div className="h-px w-16 bg-[#0a122b]/10 my-4" />
           <a href="tel:603959280" className="text-[#5846df] font-black text-2xl">+48 603 959 280</a>
         </div>

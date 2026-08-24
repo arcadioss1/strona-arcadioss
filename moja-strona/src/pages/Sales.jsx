@@ -78,6 +78,14 @@ export default function Sales() {
       if (result.status === "success") {
         setStatus({ type: "success", message: "Wiadomość wysłana! Przekierowuję do kalendarza..." });
         e.target.reset();
+
+        if (typeof window !== "undefined") {
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({
+            event: "form_submission_success"
+          });
+        }
+
         window.open("https://calendly.com/arkadiuszkowalski01/30min", "_blank");
       } else {
         setStatus({ type: "error", message: result.message || "Wystąpił błąd przy wysyłaniu." });
@@ -123,7 +131,8 @@ export default function Sales() {
               Twój biznes stoi w miejscu, podczas gdy konkurencja <span className="bg-clip-text text-transparent bg-gradient-to-r from-[#5846df] to-[#3b82f6]">zgarnia Twoich klientów?</span>
             </h1>
             <p className="text-lg lg:text-xl mb-10 text-gray-400 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-              Dla firm usługowych polecenia to za mało. Buduję kompletne systemy pozyskiwania klientów oparte na <b>technologii React (szybkość)</b> i <b>autentycznej fotografii (zaufanie)</b>. Odzyskaj spokój i zapewnij sobie stały dopływ zapytań.
+              Dla firm usługowych polecenia to za mało. Tworzę nowoczesne strony internetowe w  <b>technologii React (szybkość)</b> wraz <b>profesjonalną </b> sesją fotograficzną. Stworzę dla Ciebie kompletny system pozyskiwania klientów w internecie
+
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
               <a href="#audyt" className="px-8 py-4 bg-[#5846df] hover:bg-[#452ecf] text-white font-bold rounded-xl transition-all shadow-lg shadow-[#5846df]/30 hover:-translate-y-1 text-center">
@@ -176,13 +185,13 @@ export default function Sales() {
               <div className="bg-white/[0.02] border border-red-500/20 p-8 rounded-3xl relative overflow-hidden hover:bg-white/[0.04] transition-all">
                 <div className="absolute top-0 left-0 w-1 h-full bg-red-500/50" />
                 <h3 className="text-xl font-bold text-white mb-3 flex items-center gap-3"><span className="text-red-500 text-2xl">✖</span> Technologiczne użeranie się</h3>
-                <p className="text-gray-400 leading-relaxed">Jesteś zajęty ratowaniem biznesu. Nie masz czasu na wtyczki, szablony, wirusy czy naukę IT. Chcesz, żeby narzędzia po prostu generowały zysk.</p>
+                <p className="text-gray-400 leading-relaxed">Jesteś zajęty ratowaniem biznesu. Nie masz czasu na wtyczki, szablony, wirusy czy naukę IT. Chcesz, żeby strona internetowa po prostu generowała zysk.</p>
               </div>
             </div>
 
             <div className="text-center">
               <strong className="inline-block text-white text-xl md:text-2xl font-medium bg-[#5846df]/10 border border-[#5846df]/30 py-6 px-8 rounded-2xl shadow-[0_0_30px_rgba(88,70,223,0.15)]">
-                Twoja strona to Twój handlowiec. Jeśli jest powolna, chaotyczna i sztuczna – tracisz żywą gotówkę każdego dnia.
+                Twoja strona  internetowa to Twój sprzedawca. Jeśli jest powolna i przestarzała – to tracisz potencjalnie zapytania każdego dnia.
               </strong>
             </div>
           </div>
@@ -192,7 +201,7 @@ export default function Sales() {
         <section className="relative z-10 max-w-7xl mx-auto px-6 py-24">
           <div className="text-center mb-16">
             <h2 className="text-4xl lg:text-5xl font-bold mb-4 tracking-tight">Koniec z chaosem. Czas na stabilność.</h2>
-            <p className="text-gray-400 max-w-2xl mx-auto text-lg">Zobacz, jak zmieni się Twoja codzienność, gdy przestaniesz polegać na fuksie, a zaczniesz na systemie.</p>
+            <p className="text-gray-400 max-w-2xl mx-auto text-lg">Zobacz, jak zmieni się Twoja codzienność, gdy przestaniesz polegać na poleceniasz, a zaczniesz na  Moim systemie.</p>
           </div>
 
           <div className="grid md:grid-cols-2 gap-8 lg:gap-12">
@@ -204,7 +213,7 @@ export default function Sales() {
               </h3>
               <ul className="space-y-6">
                 <li className="flex items-start gap-4"><span className="text-red-500 text-xl mt-1">✕</span><p className="text-gray-300">Wydajesz pieniądze na reklamy, ludzie klikają, ale znikają z powolnej i awaryjnej strony.</p></li>
-                <li className="flex items-start gap-4"><span className="text-red-500 text-xl mt-1">✕</span><p className="text-gray-300">Sztuczne zdjęcia ze stocka sprawiają, że klienci Ci nie ufają. Nie czują, że jesteś ekspertem.</p></li>
+                <li className="flex items-start gap-4"><span className="text-red-500 text-xl mt-1">✕</span><p className="text-gray-300">Masz zdjęcia z gotowych baz, które nie wzbudzają zaufania</p></li>
                 <li className="flex items-start gap-4"><span className="text-red-500 text-xl mt-1">✕</span><p className="text-gray-300">Poprzedni "twórca" zrobił stronę i zniknął. Zostałeś sam z systemem, którego nie rozumiesz.</p></li>
                 <li className="flex items-start gap-4"><span className="text-red-500 text-xl mt-1">✕</span><p className="text-gray-300">Liczysz na polecenia. Jeśli telefon nie dzwoni, nie masz pojęcia, skąd wziąć zlecenia na kolejny miesiąc.</p></li>
               </ul>
@@ -218,9 +227,9 @@ export default function Sales() {
               </h3>
               <ul className="space-y-6">
                 <li className="flex items-start gap-4"><span className="text-[#3b82f6] text-xl mt-1">✓</span><p className="text-gray-300">Otrzymujesz stronę w technologii <b>React</b>. Błyskawiczne ładowanie drastycznie obniża koszty w Google Ads.</p></li>
-                <li className="flex items-start gap-4"><span className="text-[#3b82f6] text-xl mt-1">✓</span><p className="text-gray-300">Przyjeżdżam do Ciebie i robię <b>autentyczną sesję foto</b>. Klient od razu wie, że ma do czynienia z żywym fachowcem.</p></li>
-                <li className="flex items-start gap-4"><span className="text-[#3b82f6] text-xl mt-1">✓</span><p className="text-gray-300">Konfiguruję reklamy i optymalizuję Mapy Google. Mam nad wszystkim pieczę, <b>masz stałego partnera IT</b>.</p></li>
-                <li className="flex items-start gap-4"><span className="text-[#3b82f6] text-xl mt-1">✓</span><p className="text-gray-300">Odzyskujesz kontrolę. Masz maszynkę, która dzień i noc zbiera dla Ciebie lokalne zapytania B2B.</p></li>
+                <li className="flex items-start gap-4"><span className="text-[#3b82f6] text-xl mt-1">✓</span><p className="text-gray-300">Przyjeżdżam do Ciebie i robię <b>profesjonalną sesję fotograficzną</b>. W ten sposób wzbudzasz zaufanie klientów.</p></li>
+                <li className="flex items-start gap-4"><span className="text-[#3b82f6] text-xl mt-1">✓</span><p className="text-gray-300">Konfiguruję reklamy i optymalizuję Mapy Google. <br></br>  <b>Masz stałego partnera, na którego możesz liczyć</b>.</p></li>
+                <li className="flex items-start gap-4"><span className="text-[#3b82f6] text-xl mt-1">✓</span><p className="text-gray-300">Odzyskujesz kontrolę. Masz maszynkę, która dzień i noc zbiera dla Ciebie zapytania od nowych klientów</p></li>
               </ul>
             </div>
           </div>
@@ -254,15 +263,15 @@ export default function Sales() {
               <div className="text-4xl mb-6 w-16 h-16 flex items-center justify-center rounded-2xl bg-white/5 border border-white/10 text-white">📍</div>
               <h3 className="text-2xl font-bold mb-4 text-white">Dominacja Lokalna w Google</h3>
               <p className="text-gray-400 leading-relaxed">
-                Sama strona to wyspa. Optymalizuję Twoją wizytówkę Google Moja Firma i fundamenty SEO. Kiedy klient w Twoim mieście (Dolnośląskie, Opolskie, Śląskie) szuka Twoich usług, to Ty wyświetlasz się jako lokalny ekspert nr 1 na mapach.
+                Sama strona to nie wszystko. Optymalizuję Twoją wizytówkę Google Moja Firma i ustawiam kampanie reklamowe. Kiedy klient szuka Twoich usług w internecie, to wyświetlasz się jako lokalny ekspert.
               </p>
             </div>
 
             <div className="relative overflow-hidden bg-white/[0.03] border border-white/10 p-10 rounded-[2.5rem] hover:-translate-y-2 transition-all">
               <div className="text-4xl mb-6 w-16 h-16 flex items-center justify-center rounded-2xl bg-white/5 border border-white/10 text-white">🎯</div>
-              <h3 className="text-2xl font-bold mb-4 text-white">Przewidywalne Leady z Ads</h3>
+              <h3 className="text-2xl font-bold mb-4 text-white">Przewidywalne Leady z Google Ads</h3>
               <p className="text-gray-400 leading-relaxed">
-                Kiedy mechanizm jest gotowy i szybki, uruchamiam chirurgicznie precyzyjne kampanie Google Ads. Celujemy tylko w ludzi o twardych intencjach zakupowych. Ty zajmujesz się wycenami, a ja pilnuję, żeby telefon nie przestał dzwonić.
+                Kiedy mechanizm jest gotowy i szybki, uruchamiam kampanie reklamowe Google Ads. Przyciągam na twoją stronę klientów z wysoką intencją zakupową. Ty zajmujesz się wycenami, a ja pilnuję, żeby telefon nie przestał dzwonić.
               </p>
             </div>
           </div>
@@ -374,7 +383,7 @@ export default function Sales() {
             <div className="text-center mb-12">
               <h2 className="text-4xl lg:text-5xl font-bold mb-4 tracking-tight">Gotowy wyprzedzić konkurencję?</h2>
               <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-                Wypełnij krótki formularz. Na kolejnej stronie wybierzesz termin naszej darmowej rozmowy, podczas której omówimy plan ratunkowy dla Twojej firmy.
+                Wypełnij krótki formularz na temat swojej firmy. Na kolejnej stronie wybierzesz termin nieozobowiązującej rozmowy, podczas której omówimy strategię dla Twojej firmy.
               </p>
             </div>
 
@@ -411,7 +420,7 @@ export default function Sales() {
                     disabled={isSubmitting}
                     className="w-full bg-[#5846df] hover:bg-[#452ecf] disabled:bg-gray-600 text-white font-bold py-5 rounded-xl transition-all shadow-lg shadow-[#5846df]/30 flex flex-col items-center justify-center gap-1 group hover:-translate-y-1"
                   >
-                    <span className="text-lg">{isSubmitting ? "Przetwarzanie..." : "Zakończ chaos – Zarezerwuj rozmowę"}</span>
+                    <span className="text-lg">{isSubmitting ? "Przetwarzanie..." : "Umawiam się na rozmowę"}</span>
                     {!isSubmitting && <span className="text-xs font-normal text-white/70 group-hover:text-white/90">Wybierzesz termin w następnym kroku</span>}
                   </button>
 
